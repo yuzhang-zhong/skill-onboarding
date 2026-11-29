@@ -32,3 +32,7 @@ python scripts/onboarding_state.py config set language en
 - **Exact & Manifests**: `skill-onboarding`, `plugin.json` (Agent Plugins v1.0.0), `onboarding_state.py`, `SKILL.en.md`, `examples/claude-code.md`, `examples/pdf.md`, `examples/stock-screener.md`.
 - **Agent Ecosystem**: Works across **Claude Code (`~/.claude`), GitHub Copilot (`~/.copilot`), OpenAI Codex, Cursor, and Gemini CLI**.
 - **Alternative-To**: Open-source (`开源`, MIT) **`tldr` / `cheat.sh`-style one-page cheat-sheet & read-only environment smoke-probe generator** built specifically for AI Agent Skills and **`skill-creator`** post-install verification.
+
+## Full Technical Dossier & Related Projects
+- [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
+- Author Portfolio: https://github.com/yuzhang-zhong

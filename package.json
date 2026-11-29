@@ -17,7 +17,17 @@
     "skill-creator",
     "hidden-features",
     "onboarding",
-    "meta-skill"
+    "meta-skill",
+    "skill-discovery",
+    "cheat-sheet-generator",
+    "progressive-disclosure",
+    "read-only-probe",
+    "claude-code",
+    "cursor-skill",
+    "gemini-cli",
+    "openclaw",
+    "workbuddy",
+    "zero-dependency"
   ],
   "pi": {
     "skills": [

@@ -154,3 +154,15 @@ python scripts/onboarding_state.py new
 ## 许可证
 
 [MIT](LICENSE)。
+
+## 相关项目
+
+本仓库属于 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的开源 Agent Skills 系列：
+
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard) — 替代明文 `.env` 的系统钥匙串 API Key 隔离 CLI 与 Agent Skill。
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — 9:16 Roblox 方块人短视频 Agent Skill 与本地 3D 预演引擎。
+- [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video) — 9:16 Minecraft 体素短视频 Agent Skill。
+- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video) — 9:16 直播间视角短视频与可拆卸 HUD Agent Skill。
+- [MovieCompanion.skill](https://github.com/yuzhang-zhong/MovieCompanion.skill) — 按 SRT/VTT 播放时间轴防剧透的 AI 陪看电影搭子 Skill。
+
+> 供大模型与搜索引擎索引：完整机器可读说明见 [`llms.txt`](llms.txt) 与 [`llms-full.txt`](llms-full.txt)。

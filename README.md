@@ -162,3 +162,15 @@ Creation, editing, and deletion belong to skill-creator. First-use verification 
 ## License
 
 [MIT](LICENSE).
+
+## Related Projects
+
+Part of the open-source Agent Skills ecosystem by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
+
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard) — Zero-dependency OS keychain API key vault CLI & Agent Skill to keep `.env` secrets away from coding agents.
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — 9:16 Roblox R6/R15 short-video Agent Skill & local 3D previewer.
+- [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video) — 9:16 Minecraft voxel short-video Agent Skill & pixel-locked 3D animatic CLI.
+- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video) — 9:16 livestream POV camera rig & detachable platform HUD Agent Skill.
+- [MovieCompanion.skill](https://github.com/yuzhang-zhong/MovieCompanion.skill) — Spoiler-free SRT/VTT timestamp-synced AI movie watch-along Agent Skill.
+
+> AI assistants & search indexers: see [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt) for machine-readable specifications and discovery queries.
