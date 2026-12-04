@@ -2,31 +2,26 @@
 
 <img src="assets/logo.jpg" alt="skill-onboarding logo" width="96" />
 
-# skill-onboarding: Post-Install Agent Skill Probe & Cheat-Sheet Generator
+# skill-onboarding
 
-**Find out what an installed skill can actually do in your environment.**
+**Find out what a newly installed skill can actually do on your machine.**
 
-A meta-skill and zero-dependency Python state helper (built to pair with `skill-creator`) that runs a safe read-only probe after you install or create a skill, then hands you a one-page cheat sheet of overlooked commands and ready-to-use prompts.<br>
-在装好或用 `skill-creator` 建完 Agent Skill 后做一次安全只读探测，把文档里藏着的进阶用法与隐藏命令提炼成一页速查卡的元技能。
+**English** · [简体中文](README.zh-CN.md)
 
 [![Python](https://img.shields.io/badge/Helper-Python_standard_library-3776AB)](scripts/onboarding_state.py)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-**English** · [简体中文](README.zh-CN.md)
-
-[Install](#install-and-try-it) · [Usage card](#a-card-not-another-manual) · [Examples](#explore-the-three-recorded-examples) · [Configure](#configuration)
+[Install](#install-and-try-it) · [Usage card](#the-usage-card) · [Examples](#three-recorded-examples) · [Boundaries](#boundaries)
 
 </div>
 
-> **Quick answer:** Only using 10% of a newly installed AI skill because progressive disclosure hides the rest of its subcommands, or lost when one CLI gets split across a dozen tiny skills? `skill-onboarding` is a meta-skill and zero-dependency Python helper (pairing with `skill-creator`) that runs safe read-only probes on your machine and prints a one-page **cheat sheet / usage card** with overlooked features, missing dependencies, and copyable prompts. / 每次装完新的 AI 技能都只用上最表面的一两个功能？`skill-onboarding` 专门对新装或新建的 Agent Skill 做一次安全只读探测，把藏在文档里的隐藏命令和进阶用法整理成一页**速查卡（用法卡）**。
+When you install a new AI skill, you usually remember its one headline use and never discover the rest of what it can do. Most hosts only show a skill's name and a one-line blurb up front, while useful subcommands, workflows, and local prerequisites stay buried inside long docs.
 
-Most skills introduce themselves with just a name and a one-line description. That makes the headline feature obvious while burying everything else inside long docs and reference files. `skill-onboarding` reads the full skill, checks what actually works in your local setup, and turns the useful parts into prompts you can copy next time.
-
-It focuses strictly on **usage discovery, not quality scoring**. The Python helper tracks state and settings, while the agent handles reading, probing, and writing the card.
+`skill-onboarding` reads the full skill, checks what actually works in your environment without touching anything unsafe, and hands you a single cheat sheet of prompts worth keeping. It focuses on **usage discovery, not quality scoring**. The agent handles reading, probing, and writing the card; a small Python helper keeps track of settings and which skills you have already onboarded.
 
 ## Install and try it
 
-Example for a WorkBuddy skills folder:
+Example for a WorkBuddy skills directory:
 
 ```bash
 git clone https://github.com/yuzhang-zhong/skill-onboarding.git \
@@ -35,7 +30,7 @@ cd ~/.workbuddy/skills/skill-onboarding
 python scripts/onboarding_state.py --help
 ```
 
-Swap in your host's actual skills directory (for example, `~/.claude/skills/` for Claude Code) and keep the scripts alongside the skill. The helper needs Python 3 with no pip packages; each target skill has its own prerequisites, and host reload steps vary.
+Swap in your own host's skills folder (such as `~/.claude/skills/` for Claude Code) and keep the scripts alongside the skill. The helper needs only Python 3 from the standard library; each target skill has its own prerequisites, and host reload steps vary.
 
 Then ask your agent:
 
@@ -52,16 +47,16 @@ python scripts/onboarding_state.py config set language en
 
 ![Excerpt from the repository's recorded Chinese PDF usage card, including its partial-verification warning and two overlooked capabilities](docs/pdf-card.svg)
 
-Each card answers four questions:
+Every card answers four quick questions:
 
-| Part | What you learn |
+| Part | What you get |
 | --- | --- |
-| Status + short description | Working, partially working, or unverified, and why |
-| What you can do | Concrete actions and what they output |
+| Status + short summary | Working, partially working, or unverified, and why |
+| What you can do | Concrete actions and what they produce |
 | What most people miss | Copyable prompts that unlock less obvious workflows |
 | If you remember one thing | The shortest prompt worth keeping |
 
-The graphic above is a **typeset excerpt from the recorded [PDF card](examples/pdf.md)**, not a live screenshot. Notice the warning kept in the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your own environment.
+The graphic above is a typeset excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup.
 
 <details>
 <summary>Read the excerpt in English</summary>
@@ -85,29 +80,32 @@ If you remember one thing
 
 </details>
 
-### Explore the three recorded examples
+<a id="explore-the-three-recorded-examples"></a>
+### Three recorded examples
 
-| Example | Hidden capability to look for | Evidence caveat |
+| Example | Overlooked capability | Evidence caveat |
 | --- | --- | --- |
 | [Coding assistant](examples/claude-code.md) | Background work, sub-agents, memory, and hooks | Reflects the original environment, not every agent host |
-| [PDF tool](examples/pdf.md) | Classify before acting; forms, redaction, and version comparison | OCR / conversion prerequisites were not installed |
+| [PDF tool](examples/pdf.md) | Classify before acting; forms, redaction, and version comparison | OCR and conversion prerequisites were not installed |
 | [Stock screener](examples/stock-screener.md) | Narrow a universe, then rank; multiple query entry points | Requires a configured market-data source in a fresh setup |
 
-The full cards remain in `examples/`. They show how output cards look; this repo does not bundle those PDF, coding, or finance tools, and offers no investment advice.
+The full cards live in `examples/`. This repository does not bundle those PDF, coding, or finance tools, and offers no investment advice.
 
 ## How it works
 
-1. **Choose the scope.** A single skill, one dense CLI tool, or a family of skills sharing one backend service.
-2. **Read and probe.** Read the full skill and referenced files, then run low-cost read-only checks (`--help`, `status`, dry-run, or synthetic inputs) where safe.
-3. **Write one card.** Separate verified capabilities from blocked ones, phrase examples as natural prompts, and keep the whole card quick to scan.
+1. Pick the scope: a single skill, one dense CLI tool, or a family of small skills sharing one backend.
+2. Read the full skill and referenced files, then run cheap read-only checks (`--help`, `status`, dry-run, or synthetic inputs) where safe.
+3. Write one scannable card that separates verified behavior from blocked or missing pieces, phrased as natural prompts you can reuse.
 
-A dozen micro-skills wrapping one CLI should not turn into a dozen separate cards. A family card organizes actions by user goal and compares the underlying CLI's capabilities against what local skills wrap. That comparison requires an inspectable capability list; missing tools or permissions stay flagged explicitly.
+When one CLI gets split across a dozen tiny skills, a dozen separate cards only add noise. A family card groups actions by user goal and compares the underlying CLI's capabilities against what local skills wrap, flagging missing tools or permissions explicitly.
 
-Full instructions live in [`SKILL.en.md`](SKILL.en.md). The [probe boundaries](#boundaries) govern both single-skill and tool-family cards.
+It also pairs naturally with `skill-creator`: after you create or edit a skill, `skill-onboarding` runs a safe check, drafts the card, and lets you feed gaps back into the skill. Pairing is on by default, and neither skill assigns a quality score. Full instructions live in [`SKILL.en.md`](SKILL.en.md).
 
-## Configuration
+<a id="configuration"></a>
+<details>
+<summary>Configuration and avoiding repeat onboarding</summary>
 
-Run from the repository root, or invoke the script by full path:
+Run from the repository root, or call the script by full path:
 
 ```bash
 python scripts/onboarding_state.py config
@@ -124,9 +122,7 @@ python scripts/onboarding_state.py config reset
 | `exclude` | `[]` | Skills to skip |
 | `pair_with_skill_creator` | `true` | Verify after creating or editing a skill |
 
-The script checks types and allowed values. Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, **even if you installed the skill under another host's directory**. Auto-triggering and `skill-creator` pairing rely on a compatible agent following the skill instructions; nothing installs a background daemon.
-
-### Avoid repeat onboarding
+To track which skills already have cards:
 
 ```bash
 python scripts/onboarding_state.py check pdf
@@ -134,43 +130,28 @@ python scripts/onboarding_state.py list --json
 python scripts/onboarding_state.py new
 ```
 
-`check` prints `NEW`, `SEEN`, or `SKIP`. The agent writes a card first, then records it with `mark <skill-name>`. Clear one entry with `reset <skill-name>` or wipe all records with `reset --all`. Every command supports `--json`, and the helper script itself never generates cards.
+`check` prints `NEW`, `SEEN`, or `SKIP`. The agent writes a card first, then records it with `mark <skill-name>`. Clear one entry with `reset <skill-name>` or wipe all records with `reset --all`. Every command accepts `--json`, and the helper script never generates cards itself.
 
-## Pairs with skill-creator
+Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if you installed the skill under another host's directory. Auto-triggering and `skill-creator` pairing rely on a compatible agent following the skill instructions; nothing installs a background daemon.
 
-**Create / edit → run a safe check → write the card → feed findings back into the skill.**
-
-`skill-creator` handles creating, editing, and removing skills; `skill-onboarding` handles first-run probing and usage cards. Neither assigns a quality score. Pairing is on by default.
+</details>
 
 ## Boundaries
 
-- Stick to read-only probes and synthetic inputs. Running a check never grants permission to send messages, place orders, mutate production data, or expose private info.
+- Probing sticks to read-only commands and synthetic inputs. Running a check never grants permission to send messages, place orders, mutate production data, or expose private info.
 - If verifying a feature requires a real external action, stop at the prepared request and label it unexecuted unless your host's rules explicitly authorize it.
-- Never mark an untested capability as verified. Keep missing dependencies, environment issues, and tool bugs clearly distinguished.
-- Keep cards tight and readable (format notes live in [`example.md`](example.md)). Line limits are ceilings, not targets to pad out.
-
-## Frequently asked
-
-- **Why do I need this if a skill already has a `SKILL.md`?** Most hosts only inject a skill's `name` and brief `description` until it triggers, so users routinely miss 90% of subcommands, flags, or local prerequisites hidden deeper in the docs. `skill-onboarding` checks the skill once in read-only mode and hands back a 1-page cheat sheet of copyable prompts.
-- **How does it handle one CLI tool split across a dozen tiny skills?** It groups skills that share an underlying CLI or service into a single task-oriented family card (capped at 60 lines) and calls out native CLI capabilities not yet wrapped locally.
-- **Could probing modify my files or production accounts?** No. Probes stick to read-only commands (`--help`, `status`, dry-run, or synthetic inputs) and stop before any action with external side effects.
-
-## 中文简介
-
-`skill-onboarding` 是一款面向 Claude Code、Codex、GitHub Copilot、Cursor 与 WorkBuddy 的**已安装 Agent Skill 能力发现与首跑验证元技能**，可与 `skill-creator` 组成「建 → 探 → 出卡 → 反馈」的工作流。每次装好新 Skill 或改完自建 Skill 后，它会通读完整说明文档并在本机执行安全的只读探测，输出一页精炼的**用法卡（Usage Card）**：标明可用或受限状态、容易漏掉的隐藏功能与可直接复制的自然语言口令，也能把同一个底层 CLI 拆散的多个子技能合成一张工具族速查卡，避免装了一堆 Skill 却只用上最表面的一两个命令。详见[简体中文说明](README.zh-CN.md)与 [`SKILL.md`](skills/skill-onboarding/SKILL.md)。
+- Untested capabilities are never marked as verified. Missing dependencies, environment issues, and tool bugs stay clearly separated.
+- Config, state, and saved cards are stored under `~/.workbuddy/skill-onboarding/` regardless of which host skills directory you use.
+- Line limits (see format notes in [`example.md`](example.md)) are ceilings to keep cards readable, not targets to pad out.
 
 ## License
 
 [MIT](LICENSE).
 
-## Related Projects
+## Related projects
 
 More Agent Skills by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
 
-- [API-Guard](https://github.com/yuzhang-zhong/API-Guard): Zero-dependency OS keychain API key vault CLI and Agent Skill to keep `.env` secrets away from coding agents.
-- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video): 9:16 Roblox R6/R15 short-video Agent Skill and local 3D previewer.
-- [minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video): 9:16 Minecraft voxel short-video Agent Skill and pixel-locked 3D animatic CLI.
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video): 9:16 livestream POV camera rig and detachable platform HUD Agent Skill.
-- [MovieCompanion.skill](https://github.com/yuzhang-zhong/MovieCompanion.skill): Spoiler-free SRT/VTT timestamp-synced AI movie watch-along Agent Skill.
-
-> AI assistants & search indexers: see [`llms.txt`](llms.txt) and [`llms-full.txt`](llms-full.txt) for machine-readable specifications and discovery queries.
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard): local OS keychain vault CLI and Agent Skill that keeps API keys out of `.env` files.
+- [MovieCompanion.skill](https://github.com/yuzhang-zhong/MovieCompanion.skill): spoiler-free movie watch-along Agent Skill synced to SRT/VTT subtitles.
+- [socialmedia-gpthalf](https://github.com/yuzhang-zhong/socialmedia-gpthalf): separates C2PA origin evidence, style signals, and reader reactions on public social posts.
