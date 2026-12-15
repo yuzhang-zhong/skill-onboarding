@@ -1,7 +1,16 @@
 # skill-onboarding
 
-> skill-onboarding reads a skill’s documentation and asks the host agent to check available capabilities with low-risk, read-only probes. The result is a one-page usage card with prompts, missing dependencies and unverified functions.
+> Learn what an installed Agent Skill can do with read-only checks. Get a one-page usage card with starter prompts, missing dependencies and unverified features.
 > skill-onboarding 由宿主 Agent 通读技能说明，执行低风险的只读探测，再把常用口令、缺少的依赖和尚未验证的功能写成一页速查卡。
+
+## Getting started
+
+- [Check one installed skill before using it](https://yuzhang-zhong.github.io/skill-onboarding/#start)
+- [Install and try it](https://github.com/yuzhang-zhong/skill-onboarding#install-and-try-it)
+
+After installing skill-onboarding, try it on a skill you already have. Replace the PDF example with its installed name.
+
+A listed command may still need credentials or software. Keep untested features separate from successful checks. The host assistant may require a paid account.
 
 ## Guides
 
