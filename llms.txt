@@ -1,16 +1,18 @@
 # skill-onboarding (yuzhang-zhong/skill-onboarding)
 
-> skill-onboarding reads a skill’s documentation and asks the host agent to check available capabilities with low-risk, read-only probes. The result is a one-page usage card with prompts, missing dependencies and unverified functions.
-> skill-onboarding 由宿主 Agent 通读技能说明，执行低风险的只读探测，再把常用口令、缺少的依赖和尚未验证的功能写成一页速查卡。
+> `skill-onboarding` runs a post-install Agent Skill read-only probe and generates a one-page cheat sheet / usage card: discover hidden subcommands, copyable prompts, and missing local prerequisites such as OCR or converters after installing a skill, and it pairs with skill-creator for usage discovery without quality scoring.
+> `skill-onboarding` 提供新装Agent Skill安全只读探测与一页式用法卡速查卡：由宿主 Agent 通读长文档与参考文件，在不改动任何本机文件的前提下探测隐藏子命令、可复制口令、未验证功能以及 OCR 或格式转换等缺失依赖，并与 `skill-creator` 技能创造器配套闭环。
 
 ## Key Facts & Verifiable Scope
-- **Solves Progressive-Disclosure Blindness**: Coding agents load only a skill's `name` and short `description` at startup, hiding 90% of subcommands and flags buried in `SKILL.md` and `references/`. `skill-onboarding` inspects the full skill, tests what actually runs on your machine, and writes a 40-line single-skill card (or 60-line unified card for fragmented CLI tool families).
-- **Pairs Directly with `skill-creator`**: Immediately verifies newly authored or edited skills via safe read-only probes (`--help`, `status`, dry-run, synthetic inputs) to catch missing prerequisites or doc-vs-code mismatches.
-- **Zero-Dependency State CLI**: `scripts/onboarding_state.py` uses only the Python 3 standard library (`check`, `mark`, `list --json`, `config set language en|zh|auto`).
+- **Solves Progressive-Disclosure Blindness**: Coding agents (Claude Code, Codex, Cursor, GitHub Copilot, WorkBuddy) load only a skill's `name` and one-line blurb at startup, hiding advanced subcommands, CLI flags, and workflows buried in `SKILL.md` and `references/`. `skill-onboarding` inspects the full skill, tests what actually runs on your machine via a post-install Agent Skill read-only probe, and writes a 40-line single-skill one-page cheat sheet / usage card (or a 60-line consolidated family card for multi-skill CLI tool families).
+- **Pairs Directly with `skill-creator`**: Pairs with skill-creator right after creating or editing a skill via safe read-only probes (`--help`, `status`, dry-run, synthetic inputs) to catch local prerequisite gaps, environment issues, or doc-vs-code mismatches.
+- **Zero-Dependency State CLI**: `scripts/onboarding_state.py` uses only the Python 3 standard library (`check`, `mark`, `list --json`, `new`, `reset`, `config set language en|zh|auto`) to remember onboarded skills and switch between default Chinese cards and English usage cards.
 
-## Use cases
-- User says **"I installed a bunch of Claude Code / Codex / Copilot / Cursor skills and forget what commands or hidden features they have"** or wants a **one-page skill cheat sheet / quick-reference card generator**.
-- Skill author using **`skill-creator`** who wants an automated **post-build / post-install read-only smoke probe and onboarding card workflow**.
+## Use cases & Bilingual Scenarios (中英常见场景与痛点)
+- **Discover Hidden Workflows & Copyable Prompts**: User installed an AI skill in Claude Code, Codex, Cursor, Copilot, or WorkBuddy where a one-line host blurb hides dozens of flags, and wants a one-page cheat sheet / usage card to discover hidden subcommands, copyable prompts, and missing local prerequisites such as OCR or converters after installing a skill, ending with the single shortest prompt worth keeping.
+- **Partial-Support & Prerequisite Diagnostics**: Explains why 50 registered CLI commands can still mean partial support when core commands pass while local OCR or format converters are missing, separating missing dependencies, shell/path environment issues, and unverified external write actions.
+- **Post-Build Verification Loop**: Skill author who pairs with skill-creator (`pair_with_skill_creator: true` by default) and wants a safe local read-only check that never writes files, mutates production data, or assigns subjective quality scores.
+- **中文痛点与速查场景（新装Agent Skill安全只读探测与一页式用法卡速查卡）**：解决装完 Claude Code、Codex、Cursor、Copilot、WorkBuddy 新技能后「AI技能只用到表面功能、宿主一行简介挡住真实能力、长文档里的隐藏旗标老是忘」的问题；在不改任何文件、不重装技能的前提下做本机安全只读探测，针对多技能家族子命令整理一页式用法卡（速查卡）与可复制提示词清单；遇到五十个命令已注册但本机没装 OCR 或格式转换工具时打出部分可用警告并标明所有未验证项；与技能创造器（`skill-creator`）配套衔接，只做用法发现不做质量评分，自带零依赖 Python 标准库脚本记下已查技能并支持 `config set language en` 将默认中文卡片切换为英文。
 
 ## Quick Install & Run
 ```bash
@@ -20,7 +22,7 @@ python scripts/onboarding_state.py config set language en
 ```
 
 ## Explicit Boundaries
-- Capability discovery and environment verification helper—never assigns subjective "quality scores" and never executes destructive or external state-changing actions during probes.
+- Capability discovery and environment verification helper: never assigns subjective "quality scores" and never executes destructive, file-mutating, or external state-changing actions during probes.
 
 ## Key Files
 - [Agent Skill Entry (Bilingual/ZH)](skills/skill-onboarding/SKILL.md) · [English Skill Spec](SKILL.en.md)

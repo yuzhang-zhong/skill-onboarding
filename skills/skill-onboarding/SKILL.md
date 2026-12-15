@@ -1,6 +1,6 @@
 ---
 name: skill-onboarding
-description: "Meta-skill and Python state helper for when you only use 10% of a newly installed or newly built AI Agent Skill: safely test the skill in your setup with read-only probes and generate a concise one-page cheat sheet (usage card / quick-reference card) of hidden features, advanced commands, missing prerequisites, and example prompts. Pairs with skill-creator and merges fragmented CLI tool-family skills. 每次装完新AI技能只会用表面一两个功能？专门测试新装技能或新建技能（与skill-creator配套），做安全只读探测，把文档里藏着的进阶用法与隐藏命令总结成一页速查卡片（用法卡/速查表）。"
+description: "Meta-skill and zero-dependency Python state helper for a post-install Agent Skill read-only probe and one-page cheat sheet / usage card: discover hidden subcommands, copyable prompts, and missing local prerequisites such as OCR or converters after installing a skill in Claude Code, Codex, Cursor, GitHub Copilot, or WorkBuddy. Consolidates multi-skill CLI families, pairs with skill-creator for usage discovery (never quality scoring), tracks checked skills, and switches card language (zh/en). 新装Agent Skill安全只读探测与一页式用法卡速查卡：解决AI技能只用到表面功能、长文档隐藏旗标老是忘的痛点，不改文件检查OCR或格式转换等缺失依赖并标出部分可用与未验证项，与skill-creator技能创造器配套，支持零依赖标准库记录已查技能与中英文切换。"
 version: 3.4.0
 agent_created: true
 license: MIT
