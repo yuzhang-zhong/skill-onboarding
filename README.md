@@ -19,7 +19,7 @@ When you rely on an installed AI skill, you usually remember its one headline us
 
 `skill-onboarding` is a post-install Agent Skill and meta-skill that reads the full instructions, runs a safe read-only probe in your environment, and hands you a single cheat sheet (usage card) of prompts worth keeping. It focuses on **usage discovery, not quality scoring**. The agent handles reading, probing, and writing the usage card; a zero-dependency Python onboarding_state helper (`scripts/onboarding_state.py`) keeps track of settings and which skills you have already onboarded.
 
-[What can a newly installed Agent Skill actually do on this machine?](https://yuzhang-zhong.github.io/skill-onboarding/)
+[See a usage card](https://yuzhang-zhong.github.io/skill-onboarding/#exhibit) · [Try a read-only check](https://yuzhang-zhong.github.io/skill-onboarding/#start)
 
 [Why can 50 registered commands still mean partial support?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies) Command registration shows that the CLI recognizes a name. The recorded PDF session could use core commands but lacked OCR and conversion tools. Repeat those checks on the machine that will actually handle the document.
 
