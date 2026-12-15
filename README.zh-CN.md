@@ -49,7 +49,7 @@ python scripts/onboarding_state.py config set language en
 <a id="给你一张卡不是再写一本手册"></a>
 ## 用法卡片
 
-![仓库现有 PDF 用法卡的节选排版：保留部分可用的验证警告，并展示两项容易忽略的能力](docs/pdf-card.svg)
+<a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="仓库现有 PDF 用法卡的节选排版：保留部分可用的验证警告，并展示两项容易忽略的能力" /></a>
 
 每张卡只回答四个问题：
 

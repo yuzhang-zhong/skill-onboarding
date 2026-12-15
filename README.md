@@ -49,7 +49,7 @@ python scripts/onboarding_state.py config set language en
 <a id="a-card-not-another-manual"></a>
 ## The usage card
 
-![Excerpt from the repository's recorded Chinese PDF usage card, including its partial-verification warning and two overlooked capabilities](docs/pdf-card.svg)
+<a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="Excerpt from the repository&#x27;s recorded Chinese PDF usage card, including its partial-verification warning and two overlooked capabilities" /></a>
 
 Every card answers four quick questions:
 
