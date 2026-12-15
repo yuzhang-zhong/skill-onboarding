@@ -21,6 +21,8 @@
 
 [刚装好的 Agent Skill，在这台电脑上到底能做什么？](https://yuzhang-zhong.github.io/skill-onboarding/zh/)
 
+[50 个命令都注册了，为什么还是部分可用？](https://yuzhang-zhong.github.io/skill-onboarding/zh/#dependencies) 注册成功说明命令能被识别。原例的核心命令能用，OCR 和转换却缺系统工具。应在实际处理文件的电脑上复查。
+
 ## 安装试用
 
 以 WorkBuddy 技能目录为例：

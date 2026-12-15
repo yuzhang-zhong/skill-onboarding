@@ -41,3 +41,11 @@ A usage card describes one environment. Repeat the checks when the host, permiss
 ## Full Technical Dossier & Related Projects
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
 - Author Portfolio: https://github.com/yuzhang-zhong
+
+## What a usage card can prove
+
+- [How do I find features beyond the first example?](https://yuzhang-zhong.github.io/skill-onboarding/#discover)
+- [What belongs on a one-page Claude Code cheat sheet?](https://yuzhang-zhong.github.io/skill-onboarding/#card)
+- [Why can 50 registered commands still mean partial support?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies)
+- [What is a useful read-only probe?](https://yuzhang-zhong.github.io/skill-onboarding/#probe)
+- [Can several skills share one card?](https://yuzhang-zhong.github.io/skill-onboarding/#family)

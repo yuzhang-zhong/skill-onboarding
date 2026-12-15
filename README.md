@@ -21,6 +21,8 @@ When you install a new AI skill, you usually remember its one headline use and n
 
 [What can a newly installed Agent Skill actually do on this machine?](https://yuzhang-zhong.github.io/skill-onboarding/)
 
+[Why can 50 registered commands still mean partial support?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies) Command registration shows that the CLI recognizes a name. The recorded PDF session could use core commands but lacked OCR and conversion tools. Repeat those checks on the machine that will actually handle the document.
+
 ## Install and try it
 
 Example for a WorkBuddy skills directory:

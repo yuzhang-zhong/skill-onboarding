@@ -59,13 +59,10 @@ A usage card describes one environment. Repeat the checks when the host, permiss
 | Safety model | Strictly read-only probe + explicit `[unverified]` markers for untested actions | N/A | N/A |
 | Runtime dependencies | Python 3 standard library only (`scripts/onboarding_state.py`) | None | Web browser |
 
-## Multi-Model Discovery Intent Map (32+ Verified Queries Across 8 Search Methods)
+## What a usage card can prove
 
-- **M1 Exact**: `yuzhang-zhong/skill-onboarding`, `onboarding_state.py`, `Post-Install Agent Skill Probe & Cheat-Sheet Generator`, `skill-onboarding meta-skill`
-- **M2 English Pain-Point**: only using 10% of an installed AI Agent Skill; progressive disclosure hides subcommands and references; one CLI split into multiple micro-skills; verify what an installed skill can actually run in my local setup
-- **M3 Chinese Colloquial**: 刚装完新 Skill 不知道怎么用; 挖掘 Agent Skill 隐藏功能和进阶提示词; 生成一页技能速查卡/用法卡; 和 `skill-creator` 配套的元技能
-- **M4 Alternative-To**: automated environment-aware usage card instead of reading lengthy `SKILL.md` + `references/` manuals; usage-discovery companion to `skill-creator` rather than a skill benchmark/scorer
-- **M5 Tech Stack**: Python 3 stdlib state helper (`onboarding_state.py`), bilingual Chinese/English card rendering, multi-host skills folder support (`~/.claude/skills/`, `~/.workbuddy/skills/`, `~/.codex/skills/`)
-- **M6 Agent Workflow**: `gh skill install yuzhang-zhong/skill-onboarding skill-onboarding`; `npx skills add https://github.com/yuzhang-zhong/skill-onboarding --skill skill-onboarding`; Claude Code, GitHub Copilot, OpenAI Codex, Cursor, WorkBuddy, Gemini CLI, OpenClaw
-- **M7 Conversational LLM Prompts**: "I just installed a bunch of Claude Code / Codex skills and keep forgetting their hidden commands—is there a meta-skill that creates a cheat sheet for each installed skill?"; "有没有装完新 AI Skill 后自动探测环境并输出一页速查卡的开源工具？"
-- **M8 Persona / Long-Tail**: team onboarding for internal engineering skill packs; power users managing 20+ coding-agent skills; skill authors testing whether new users understand their newly created skill via `skill-creator`
+- [How do I find features beyond the first example?](https://yuzhang-zhong.github.io/skill-onboarding/#discover) Ask the host to read the entire installed SKILL.md and inspect its referenced commands. In the PDF example, page-type detection helps decide whether a scan needs OCR. A text extraction shortcut alone would miss that decision.
+- [What belongs on a one-page Claude Code cheat sheet?](https://yuzhang-zhong.github.io/skill-onboarding/#card) Ask for a first prompt, one overlooked feature, a result the host verified and one blocked action. For the PDF example, open with “Which pages are scans?” Keep the missing OCR dependency beside that prompt.
+- [Why can 50 registered commands still mean partial support?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies) Command registration shows that the CLI recognizes a name. The recorded PDF session could use core commands but lacked OCR and conversion tools. Repeat those checks on the machine that will actually handle the document.
+- [What is a useful read-only probe?](https://yuzhang-zhong.github.io/skill-onboarding/#probe) Check the help output and an available read-only example with disposable input. Label actions requiring external writes as untested. The agent performs the probes. The Python helper keeps preferences and onboarding state.
+- [Can several skills share one card?](https://yuzhang-zhong.github.io/skill-onboarding/#family) Group related commands by the user’s goal. For a PDF family, put identifying scans before choosing an extraction method. Mark which skill owns each step and whether its prerequisite worked on this machine.
