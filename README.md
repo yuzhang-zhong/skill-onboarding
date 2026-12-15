@@ -19,6 +19,8 @@ When you install a new AI skill, you usually remember its one headline use and n
 
 `skill-onboarding` reads the full skill, checks what actually works in your environment without touching anything unsafe, and hands you a single cheat sheet of prompts worth keeping. It focuses on **usage discovery, not quality scoring**. The agent handles reading, probing, and writing the card; a small Python helper keeps track of settings and which skills you have already onboarded.
 
+[What can a newly installed Agent Skill actually do on this machine?](https://yuzhang-zhong.github.io/skill-onboarding/)
+
 ## Install and try it
 
 Example for a WorkBuddy skills directory:

@@ -19,6 +19,8 @@
 
 `skill-onboarding` 会通读整个技能说明，在不触碰任何危险操作的前提下，在你的本机跑一次安全检查，然后把真正好用的能力整理成一页能直接抄去用的速查卡。它只做**用法发现，不做质量打分**。阅读文档、执行探测和写卡都由 Agent 完成，仓库附带的小脚本只负责保存配置和已引导记录。
 
+[刚装好的 Agent Skill，在这台电脑上到底能做什么？](https://yuzhang-zhong.github.io/skill-onboarding/zh/)
+
 ## 安装试用
 
 以 WorkBuddy 技能目录为例：
