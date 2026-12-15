@@ -15,9 +15,9 @@
 
 </div>
 
-When you install a new AI skill, you usually remember its one headline use and never discover the rest of what it can do. Most hosts only show a skill's name and a one-line blurb up front, while useful subcommands, workflows, and local prerequisites stay buried inside long docs.
+When you rely on an installed AI skill, you usually remember its one headline use and never discover hidden commands, flags, or workflows buried inside long reference files. Most hosts only show a skill's name and a one-line blurb up front, leaving useful subcommands and local prerequisites out of sight.
 
-`skill-onboarding` reads the full skill, checks what actually works in your environment without touching anything unsafe, and hands you a single cheat sheet of prompts worth keeping. It focuses on **usage discovery, not quality scoring**. The agent handles reading, probing, and writing the card; a small Python helper keeps track of settings and which skills you have already onboarded.
+`skill-onboarding` is a post-install Agent Skill and meta-skill that reads the full instructions, runs a safe read-only probe in your environment, and hands you a single cheat sheet (usage card) of prompts worth keeping. It focuses on **usage discovery, not quality scoring**. The agent handles reading, probing, and writing the usage card; a zero-dependency Python onboarding_state helper (`scripts/onboarding_state.py`) keeps track of settings and which skills you have already onboarded.
 
 [What can a newly installed Agent Skill actually do on this machine?](https://yuzhang-zhong.github.io/skill-onboarding/)
 
@@ -103,7 +103,7 @@ The full cards live in `examples/`. This repository does not bundle those PDF, c
 
 When one CLI gets split across a dozen tiny skills, a dozen separate cards only add noise. A family card groups actions by user goal and compares the underlying CLI's capabilities against what local skills wrap, flagging missing tools or permissions explicitly.
 
-It also pairs naturally with `skill-creator`: after you create or edit a skill, `skill-onboarding` runs a safe check, drafts the card, and lets you feed gaps back into the skill. Pairing is on by default, and neither skill assigns a quality score. Full instructions live in [`SKILL.en.md`](SKILL.en.md).
+You can also pair this meta-skill with `skill-creator`: after you create or edit a skill, `skill-onboarding` runs a safe read-only probe, drafts the usage card, and lets you feed gaps back into the skill. Pairing is on by default, and neither skill assigns a quality score. Full instructions live in [`SKILL.en.md`](SKILL.en.md).
 
 <a id="configuration"></a>
 <details>
@@ -151,6 +151,26 @@ Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if
 ## License
 
 [MIT](LICENSE).
+
+<details>
+<summary>中文速览与常见场景 · Chinese overview</summary>
+
+### 新装 Agent Skill 只读探测与一页式用法卡（速查卡）
+
+很多人都有 **AI技能只用到表面功能** 的困扰：装完 Claude Code、Codex、Cursor 或 WorkBuddy 技能后，宿主上下文默认只加载简短描述，大量进阶参数和子命令藏在长文档深处。`skill-onboarding` 作为配套元技能（meta-skill），专门针对 **新装 Agent Skill** 执行本机安全 **只读探测**，帮你 **挖掘隐藏命令**、核对本机缺失依赖，并整理成 **一页式** **用法卡**（**速查卡**）。
+
+- **安全只读探测**：只运行 `--help`、状态检查、dry-run 或合成样本，不触碰外部写操作，如实区分「本机实测可用」与「缺依赖尚未验证」。
+- **与 skill-creator 协同**：新建或修改技能后可接在 `skill-creator` 后面跑一次回归检查，自动整理 40 行以内的单技能速查卡或 60 行以内的多技能工具族用法卡，不做主观质量打分。
+- **零依赖状态脚本**：`scripts/onboarding_state.py` 仅依赖 Python 3 标准库，用于保存卡片语言配置与已引导记录。
+
+```bash
+gh skill install yuzhang-zhong/skill-onboarding skill-onboarding
+npx skills add https://github.com/yuzhang-zhong/skill-onboarding --skill skill-onboarding
+```
+
+完整简体中文说明请看 [README.zh-CN.md](README.zh-CN.md) 与在线图解指南 [yuzhang-zhong.github.io/skill-onboarding/zh](https://yuzhang-zhong.github.io/skill-onboarding/zh/)。
+
+</details>
 
 ## Related projects
 
