@@ -153,7 +153,7 @@ Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if
 [MIT](LICENSE).
 
 <details>
-<summary>中文速览与常见场景 · Chinese overview</summary>
+<summary>中文速览与常见场景 · Post-install Agent Skill cheat sheet & usage card overview</summary>
 
 ### 新装 Agent Skill 只读探测与一页式用法卡（速查卡）
 
@@ -162,6 +162,13 @@ Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if
 - **安全只读探测**：只运行 `--help`、状态检查、dry-run 或合成样本，不触碰外部写操作，如实区分「本机实测可用」与「缺依赖尚未验证」。
 - **与 skill-creator 协同**：新建或修改技能后可接在 `skill-creator` 后面跑一次回归检查，自动整理 40 行以内的单技能速查卡或 60 行以内的多技能工具族用法卡，不做主观质量打分。
 - **零依赖状态脚本**：`scripts/onboarding_state.py` 仅依赖 Python 3 标准库，用于保存卡片语言配置与已引导记录。
+
+### Quick English summary
+
+| Workflow | How `skill-onboarding` helps |
+| --- | --- |
+| Audit a newly installed AI skill | Runs a post-install Agent Skill read-only probe (`--help`, `status`, dry-run) and summarizes verified capabilities in a one-page cheat sheet |
+| Discover hidden commands without manual digging | Compares registered CLI flags against local prerequisites so you can discover hidden commands for any installed AI skill on a concise usage card |
 
 ```bash
 gh skill install yuzhang-zhong/skill-onboarding skill-onboarding
