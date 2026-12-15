@@ -18,11 +18,11 @@ A usage card describes one environment. Repeat the checks when the host, permiss
 
 ## What a usage card can prove
 
-- [How do I find features beyond the first example?](https://yuzhang-zhong.github.io/skill-onboarding/#discover)
-- [What belongs on a one-page Claude Code cheat sheet?](https://yuzhang-zhong.github.io/skill-onboarding/#card)
-- [Why can 50 registered commands still mean partial support?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies)
-- [What is a useful read-only probe?](https://yuzhang-zhong.github.io/skill-onboarding/#probe)
-- [Can several skills share one card?](https://yuzhang-zhong.github.io/skill-onboarding/#family)
+- [How can I find features beyond the default command?](https://yuzhang-zhong.github.io/skill-onboarding/#discover)
+- [How should a handoff distinguish verified and untested features?](https://yuzhang-zhong.github.io/skill-onboarding/#card)
+- [Can this PDF skill actually read a scanned page?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies)
+- [Can I inventory a skill without posting or changing accounts?](https://yuzhang-zhong.github.io/skill-onboarding/#probe)
+- [What should I retest on another computer?](https://yuzhang-zhong.github.io/skill-onboarding/#family)
 
 ## Interactive example
 
