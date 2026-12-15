@@ -23,3 +23,8 @@ A usage card describes one environment. Repeat the checks when the host, permiss
 - [Why can 50 registered commands still mean partial support?](https://yuzhang-zhong.github.io/skill-onboarding/#dependencies)
 - [What is a useful read-only probe?](https://yuzhang-zhong.github.io/skill-onboarding/#probe)
 - [Can several skills share one card?](https://yuzhang-zhong.github.io/skill-onboarding/#family)
+
+## Interactive example
+
+- [Installed. Ready for what?](https://yuzhang-zhong.github.io/skill-onboarding/#exhibit) Explore the recorded PDF onboarding session. Switch tasks to see which actions were available and which needed another tool. The results describe one machine.
+- [Source for the example](https://github.com/yuzhang-zhong/skill-onboarding/blob/26c7b78bbfb5aa8d9967c0c6a8982596a66a6394/examples/pdf.md)
