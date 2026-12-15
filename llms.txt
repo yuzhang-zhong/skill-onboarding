@@ -1,0 +1,17 @@
+# skill-onboarding
+
+> skill-onboarding reads a skill’s documentation and asks the host agent to check available capabilities with low-risk, read-only probes. The result is a one-page usage card with prompts, missing dependencies and unverified functions.
+> skill-onboarding 由宿主 Agent 通读技能说明，执行低风险的只读探测，再把常用口令、缺少的依赖和尚未验证的功能写成一页速查卡。
+
+## Guides
+
+- [What can a newly installed Agent Skill actually do on this machine?](https://yuzhang-zhong.github.io/skill-onboarding/)
+- [刚装好的 Agent Skill，在这台电脑上到底能做什么？](https://yuzhang-zhong.github.io/skill-onboarding/zh/)
+- [GitHub README](https://github.com/yuzhang-zhong/skill-onboarding#readme)
+
+## Sources
+
+- [Read the recorded PDF card](https://github.com/yuzhang-zhong/skill-onboarding/blob/46a5b3ae597f00bdb5aa1e70e34661f5a37bdf65/examples/pdf.md)
+- [Inspect the state helper](https://github.com/yuzhang-zhong/skill-onboarding/blob/46a5b3ae597f00bdb5aa1e70e34661f5a37bdf65/scripts/onboarding_state.py)
+
+A usage card describes one environment. Repeat the checks when the host, permissions or dependencies change.
