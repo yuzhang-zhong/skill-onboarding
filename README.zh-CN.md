@@ -36,6 +36,13 @@ python scripts/onboarding_state.py --help
 
 换成你所用宿主的技能目录即可（比如 Claude Code 对应 `~/.claude/skills/`），保持技能文档和脚本在同一目录结构下。状态脚本只需要 Python 3 标准库；目标技能自身的依赖和宿主重载方式则因环境而异。
 
+也可以用 GitHub CLI 或跨 Agent 的 Skills CLI 安装：
+
+```bash
+gh skill install yuzhang-zhong/skill-onboarding skill-onboarding
+npx skills add https://github.com/yuzhang-zhong/skill-onboarding --skill skill-onboarding
+```
+
 装好后直接对 Agent 说：
 
 > 对我刚用过的技能运行 skill-onboarding。读完全文，做一次安全的只读探测，给我一张卡，写出我可能没发现的能力。没能验证的部分请标清楚。
@@ -146,6 +153,26 @@ python scripts/onboarding_state.py new
 ## 许可证
 
 [MIT](LICENSE)。
+
+## 常见问题
+
+**技能自己有文档，skill-onboarding 还能多给什么？**
+它会通读整个技能和引用的参考文件，在你的本机跑一次安全的只读探测，再写成一张用法卡：状态如何、能做什么、大多数人会漏掉什么，以及最值得记住的一句提示词。它只做用法发现，不做质量打分。
+
+**探测会改文件或执行真实操作吗？**
+不会。探测只用 `--help`、状态查询、dry-run 这类只读命令和合成假数据。如果验证某项功能需要真实的外部操作，卡片会停在准备好的请求前并标明「未执行」，除非宿主规则明确放行。
+
+**命令都注册了，为什么还是「部分可用」？**
+注册成功只说明 CLI 能识别这个命令名。仓库记录的 PDF 例子里，50 个命令都已注册、核心命令也测通了，但那台电脑缺 OCR 和格式转换工具，所以卡片会如实写明，把缺失的工具和已验证的功能分开。
+
+**怎么让卡片输出英文？**
+卡片默认是中文。在技能目录运行 `python scripts/onboarding_state.py config set language en` 即可，也可以把 `language` 设为 `auto`。
+
+**怎么避免同一个技能被重复引导？**
+Python 小脚本 `scripts/onboarding_state.py` 会记下哪些技能已经出过卡：`check <skill>` 返回 `NEW`、`SEEN` 或 `SKIP`，Agent 写完卡后再运行 `mark <skill>`。配置、状态和保存的卡片都放在 `~/.workbuddy/skill-onboarding/`。
+
+**能和 skill-creator 配合吗？**
+能，而且默认开启。建完或改完一个技能后，`skill-onboarding` 会跑一次只读探测、起草用法卡，方便把暴露出的问题反哺回技能。两边都不做质量打分。
 
 ## 相关项目
 
