@@ -36,6 +36,13 @@ python scripts/onboarding_state.py --help
 
 Swap in your own host's skills folder (such as `~/.claude/skills/` for Claude Code) and keep the scripts alongside the skill. The helper needs only Python 3 from the standard library; each target skill has its own prerequisites, and host reload steps vary.
 
+Or install with the GitHub CLI or the cross-agent Skills CLI:
+
+```bash
+gh skill install yuzhang-zhong/skill-onboarding skill-onboarding
+npx skills add https://github.com/yuzhang-zhong/skill-onboarding --skill skill-onboarding
+```
+
 Then ask your agent:
 
 > Use skill-onboarding on the skill I just used. Read the full instructions, try a safe read-only probe, and give me one card with the useful capabilities I missed. Mark anything you could not verify.
@@ -152,46 +159,25 @@ Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if
 
 [MIT](LICENSE).
 
-<details>
-<summary>Skill usage card & one-page cheat sheet · 新装技能用法卡与速查卡</summary>
+## FAQ
 
-### 新装技能用法卡与速查卡：只读探测、隐藏工作流与缺失依赖警告
+**What does skill-onboarding add beyond the skill's own docs?**
+It reads the full skill and its referenced files, runs a safe read-only probe on your machine, and writes one usage card: what works, what you can do, what most people miss, and the one prompt worth keeping. It does usage discovery, not quality scoring.
 
-很多人都有 AI技能只用到表面功能的困扰：装完 Claude Code、Codex、Cursor、GitHub Copilot 或 WorkBuddy 的新装技能（新安装技能）后，宿主默认只有一行简介，实际能力全被挡住，大量进阶子命令、隐藏旗标（旗标）和工作流都埋在长参考文件与长文档深处。`skill-onboarding` 作为配套元技能（meta-skill），专门针对新装 Agent Skill 执行本机安全只读探测，帮你挖掘隐藏命令、核对本地前提缺口，并整理成一张一页式用法卡（速查卡）。
+**Will the probe change files or take real actions?**
+No. Probing sticks to read-only commands such as `--help`, `status` and dry runs, plus synthetic inputs. If checking a feature needs a real external action, the card stops at the prepared request and labels it unexecuted unless your host's rules explicitly allow it.
 
-- **如何生成新装技能用法卡与速查卡，挖掘隐藏工作流与可复制提示词？**
-  当宿主一行简介挡住真实能力时，这份新装技能用法卡（速查卡）通过零依赖标准库记录已查技能，只做用法发现不做质量评分：针对多技能家族子命令长文档速查漏掉命令与可复制提示词，遇到工具未装或缺失依赖时自动给出部分可用警告，并支持把默认中文卡片切换英文配置，避免核心提示词过两天就忘。
+**Why can a skill be "partially working" when all its commands are registered?**
+Registration only shows that the CLI recognizes a command name. In the recorded PDF example, all 50 commands registered and core commands passed, but OCR and conversion tools were missing on that machine, so the card says so and keeps missing tools apart from verified behavior.
 
-### 常见场景与新装技能用法卡速查卡问答（中文 Q&A）
+**How do I get cards in English?**
+Cards default to Chinese. Run `python scripts/onboarding_state.py config set language en` from the skill folder, or set `language` to `auto`.
 
-- **刚装的技能说明太长，能只读查一下本机，再给我一张漏掉命令的用法卡吗？**
-  可以。当刚装的技能说明太长，或者我用Claude Code 时觉得长文档里的隐藏旗标老是忘、分不清哪些提示词值得留下来，`skill-onboarding` 能把新技能从头读完，做一次安全的本地探测（能只读查一下本机），再列出大家很少试的流程，再给我一张漏掉命令的用法卡，汇总大多数人容易漏掉的可复制提示词（提示）清单。每张用法卡都要写清楚当前状态、能做什么、容易漏掉什么，最后再记一句核心口令；哪怕一个技能家族有几十条子命令（多技能家族子命令繁多），也会提炼出最短该留哪一句提示，才不会过两天就忘。
-- **为什么技能看起来装全了，五十个命令已注册、核心命令能跑，格式转换工具却从来没装？**
-  在仓库记录的 PDF 技能案例中，虽然五十个命令已注册（命令都注册了）且核心能跑（核心命令能跑），但本机没有 OCR 也没有格式转换（可OCR和转换工具没装、格式转换工具却从来没装、工具未装）。当本地前提缺失转换工具时，用法卡上该明确打出部分可用警告（标明只是部分可用，仅属部分支持）。同理，把我刚用过的 Copilot技能收成一张短卡（针对刚用过的技能出卡）时，但凡没经过本机验证的地方标出来，所有没验证的项目都必须标明。
-- **装完 Cursor 技能后，怎么在不改任何文件的前提下检查转换工具缺没缺？与技能创造器怎么配合？**
-  装完Cursor技能后，本工具坚持安全只读环境探测，在不改任何文件的前提下检查转换工具缺没缺，严格遵守不许写入、不许重装技能的边界，并且只做用法发现、不做质量评分（不打分）。用技能创造器（`skill-creator`）新建或修改技能后，默认衔接再探一次本机真实前提条件，无需主观打分即可核清缺口。
-- **有没有只靠标准库的小脚本记下已查技能？以后每张用法卡我都想要英文，本地配置该改哪一项？**
-  仓库自带只靠标准库的零依赖 Python 小脚本 `scripts/onboarding_state.py`，能记下哪些Codex技能已经在这台电脑查过（自动记下已查技能与已上手清单）。如果以后每张用法卡我都想要英文，不要默认中文，本地配置该改哪一项？只需在本地运行 `python scripts/onboarding_state.py config set language en`，即可把默认的中文卡片切换（改成）英文。
+**How does it avoid onboarding the same skill twice?**
+The Python helper `scripts/onboarding_state.py` records which skills already have cards: `check <skill>` prints `NEW`, `SEEN` or `SKIP`, and the agent runs `mark <skill>` after writing a card. Config, state and saved cards live in `~/.workbuddy/skill-onboarding/`.
 
-### Skill usage card & one-page cheat sheet for a newly installed agent skill (English Q&A)
-
-- **How do I create a skill usage card and one-page cheat sheet for a newly installed agent skill to discover hidden commands?**
-  Use `skill-onboarding` to generate a **skill usage card** (`one-page cheat sheet for a newly installed agent skill`) whenever a host shows a skill name versus a one-line blurb. Before running an **installed AI skill** in Cursor, Codex, Claude Code, or Copilot, run a read-only skill probe locally to **discover hidden commands** in your installed AI skill, surface overlooked CLI flags and hidden workflow prompts people usually skip in long docs, compile a copyable prompt list, flag any local prerequisite gap or missing OCR tools with a partial support warning, and track checked skills in the standard library onboarded skill tracker.
-- **Why pair a post-install usage card with Claude Code, Codex, Cursor, or GitHub Copilot?**
-  Most hosts display a skill name versus a one-line blurb up front, so users keep forgetting hidden flags and overlooked commands buried inside long Claude Code or Copilot skill docs. As a post-install companion that helps you discover hidden commands in an installed AI skill, `skill-onboarding` reads a newly installed skill from end to end and pairs cleanly with your `skill-creator` workflow for usage discovery rather than quality scoring, producing a one-page cheat sheet for a newly installed agent skill (`usage card`) showing what the skill can actually support locally, what most people never try, and marking anything not verified.
-- **How does a safe read-only probe check missing converters without changing files?**
-  After you install a Cursor, Codex, or Copilot skill, run a local prerequisite check via a read-only probe to check your machine for any prerequisite gap, missing dependencies, and format converters before you trust the skill in daily work. A safe local probe must not write files, mutate data, or reinstall the skill; instead, it runs `--help`, `status`, or dry-run checks. Why can a skill look fully installed when core commands pass while format conversion fails? Fifty commands may register in a CLI (50 commands registered) only to prove command names exist; when OCR or format converters are absent on your laptop, the usage card adds a clear partial support note and separates missing tools from verified core commands.
-- **How do I handle multi-skill CLI families, track probed skills, or switch to English cards?**
-  When a multi-skill CLI family spans dozens of subcommands, one consolidated family card highlights copyable prompts and the single prompt worth keeping. The zero-dependency Python helper (`scripts/onboarding_state.py`) acts as an onboarded skill tracker that remembers which skills were already checked and probed on your laptop. To generate every future usage card in English rather than the default Chinese cheat sheet (english usage cards instead of the default Chinese card), run `python scripts/onboarding_state.py config set language en`.
-
-```bash
-gh skill install yuzhang-zhong/skill-onboarding skill-onboarding
-npx skills add https://github.com/yuzhang-zhong/skill-onboarding --skill skill-onboarding
-```
-
-完整简体中文说明请看 [README.zh-CN.md](README.zh-CN.md) 与在线图解指南 [yuzhang-zhong.github.io/skill-onboarding/zh](https://yuzhang-zhong.github.io/skill-onboarding/zh/)。
-
-</details>
+**Does it work with skill-creator?**
+Yes, and pairing is on by default. After you create or edit a skill, `skill-onboarding` runs a read-only probe and drafts the usage card so you can feed gaps back into the skill. Neither skill assigns a quality score.
 
 ## Related projects
 
