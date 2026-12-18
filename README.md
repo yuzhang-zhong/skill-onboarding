@@ -126,7 +126,7 @@ python scripts/onboarding_state.py config reset
 
 | Key | Default | Effect |
 | --- | --- | --- |
-| `language` | `zh` | Card language: `zh`, `en`, or `auto` |
+| `language` | `zh` | Card language: `zh`, `en`, or `auto` (follows the language you write in) |
 | `auto_trigger` | `true` | Offer a card after a first run |
 | `max_lines` | `40` | Single-card line cap |
 | `family_max_lines` | `60` | Tool-family card line cap |
@@ -149,7 +149,7 @@ Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if
 
 ## Boundaries
 
-- Probing sticks to read-only commands and synthetic inputs. Running a check never grants permission to send messages, place orders, mutate production data, or expose private info.
+- Probing sticks to read-only commands and synthetic inputs. A skill that generates files writes its test output to a temporary directory, which is deleted afterwards. Running a check never grants permission to send messages, place orders, mutate production data, or expose private info.
 - If verifying a feature requires a real external action, stop at the prepared request and label it unexecuted unless your host's rules explicitly authorize it.
 - Untested capabilities are never marked as verified. Missing dependencies, environment issues, and tool bugs stay clearly separated.
 - Config, state, and saved cards are stored under `~/.workbuddy/skill-onboarding/` regardless of which host skills directory you use.
@@ -165,13 +165,13 @@ Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if
 It reads the full skill and its referenced files, runs a safe read-only probe on your machine, and writes one usage card: what works, what you can do, what most people miss, and the one prompt worth keeping. It does usage discovery, not quality scoring.
 
 **Will the probe change files or take real actions?**
-No. Probing sticks to read-only commands such as `--help`, `status` and dry runs, plus synthetic inputs. If checking a feature needs a real external action, the card stops at the prepared request and labels it unexecuted unless your host's rules explicitly allow it.
+It leaves your files as they were. Probing sticks to read-only commands such as `--help`, `status` and dry runs, plus synthetic inputs. For a skill that generates files, the probe writes its test output to a temporary directory and deletes it afterwards. If checking a feature needs a real external action, the card stops at the prepared request and labels it unexecuted unless your host's rules explicitly allow it.
 
 **Why can a skill be "partially working" when all its commands are registered?**
 Registration only shows that the CLI recognizes a command name. In the recorded PDF example, all 50 commands registered and core commands passed, but OCR and conversion tools were missing on that machine, so the card says so and keeps missing tools apart from verified behavior.
 
 **How do I get cards in English?**
-Cards default to Chinese. Run `python scripts/onboarding_state.py config set language en` from the skill folder, or set `language` to `auto`.
+Cards default to Chinese. To always get English, run `python scripts/onboarding_state.py config set language en` from the skill folder. Setting `language` to `auto` instead follows the language you write in, so cards come out in English only when you write in English.
 
 **How does it avoid onboarding the same skill twice?**
 The Python helper `scripts/onboarding_state.py` records which skills already have cards: `check <skill>` prints `NEW`, `SEEN` or `SKIP`, and the agent runs `mark <skill>` after writing a card. Config, state and saved cards live in `~/.workbuddy/skill-onboarding/`.
