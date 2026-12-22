@@ -68,29 +68,7 @@ Every card answers four quick questions:
 | What most people miss | Copyable prompts that unlock less obvious workflows |
 | If you remember one thing | The shortest prompt worth keeping |
 
-The graphic above is a typeset excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup.
-
-<details>
-<summary>Read the excerpt in English</summary>
-
-Translation of selected lines from the recorded card:
-
-```text
-Partially working. Core commands were tested; all 50 commands registered.
-OCR and format conversion need additional system tools, not installed in that run.
-
-What most people miss
-    Is this a scan or a digital PDF?
-    Classify each page first, then choose the right path.
-
-    How do these two versions of the contract differ?
-    Compare PDF structure and text to produce a change list.
-
-If you remember one thing
-    Help me handle this PDF. First check whether it is digital or scanned.
-```
-
-</details>
+The card at the top of this page is a typeset, translated excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup.
 
 <a id="explore-the-three-recorded-examples"></a>
 ### Three recorded examples
