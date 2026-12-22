@@ -8,9 +8,6 @@
 
 [English](README.md) · **简体中文**
 
-<p align="center"><img src="docs/usage-card.zh-CN.webp" width="100%" alt="PDF 技能的用法卡：部分可用，缺 OCR 和转换工具，三个多半不知道的用法，和一句值得存下来的话"></p>
-<p align="center"><sub>摘自<a href="examples/pdf.md">一张实际跑出来的卡</a>。</sub></p>
-
 [![Python](https://img.shields.io/badge/状态脚本-Python_标准库-3776AB)](scripts/onboarding_state.py)
 [![许可证](https://img.shields.io/badge/许可证-MIT-green)](LICENSE)
 
@@ -59,6 +56,8 @@ python scripts/onboarding_state.py config set language en
 <a id="给你一张卡不是再写一本手册"></a>
 ## 用法卡片
 
+<a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="仓库现有 PDF 用法卡的节选排版：保留部分可用的验证警告，并展示两项容易忽略的能力" /></a>
+
 每张卡只回答四个问题：
 
 | 部分 | 你会看到什么 |
@@ -68,7 +67,7 @@ python scripts/onboarding_state.py config set language en
 | 几个多半不知道的 | 可以直接复制的口令，打开容易漏掉的用法 |
 | 记不住就存这句 | 最短、最顺手的一句提醒 |
 
-页首的卡片是仓库已有 [PDF 卡片](examples/pdf.md)的排版节选，并非现场截图。原卡片里的受限提示同样值得留意：那次验证中核心命令跑通了，但本机没装 OCR 和格式转换的系统依赖。记录下来的样例用于展示写法，不保证这些工具在你的机器上全部就绪。
+上图是仓库已有 [PDF 卡片](examples/pdf.md)的排版节选，并非现场截图。原卡片里的受限提示同样值得留意：那次验证中核心命令跑通了，但本机没装 OCR 和格式转换的系统依赖。记录下来的样例用于展示写法，不保证这些工具在你的机器上全部就绪。
 
 <details>
 <summary>展开查看节选原文</summary>

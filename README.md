@@ -8,9 +8,6 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-<p align="center"><img src="docs/usage-card.webp" width="100%" alt="A usage card for a PDF skill: partly usable, OCR and conversion tools missing, three uses most people miss, and one prompt worth saving"></p>
-<p align="center"><sub>Excerpt of a <a href="examples/pdf.md">recorded card</a>, translated from Chinese.</sub></p>
-
 [![Python](https://img.shields.io/badge/Helper-Python_standard_library-3776AB)](scripts/onboarding_state.py)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -21,6 +18,8 @@
 When you rely on an installed AI skill, you usually remember its one headline use and never discover hidden commands, flags, or workflows buried inside long reference files. Most hosts only show a skill's name and a one-line blurb up front, leaving useful subcommands and local prerequisites out of sight.
 
 `skill-onboarding` is a post-install Agent Skill and meta-skill that reads the full instructions, runs a safe read-only probe in your environment, and hands you a single cheat sheet (usage card) of prompts worth keeping. It focuses on **usage discovery, not quality scoring**. The agent handles reading, probing, and writing the usage card; a zero-dependency Python onboarding_state helper (`scripts/onboarding_state.py`) keeps track of settings and which skills you have already onboarded.
+
+<a href="examples/pdf.md"><img src="docs/usage-card.webp" width="610" alt="Usage card for a PDF skill: partly usable on this machine, OCR and conversion tools missing, prompts most people miss, and one worth keeping" /></a>
 
 [See a usage card](https://yuzhang-zhong.github.io/skill-onboarding/#exhibit) · [Try a read-only check](https://yuzhang-zhong.github.io/skill-onboarding/#start)
 
@@ -59,6 +58,8 @@ python scripts/onboarding_state.py config set language en
 <a id="a-card-not-another-manual"></a>
 ## The usage card
 
+<a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="Excerpt from the repository&#x27;s recorded Chinese PDF usage card, including its partial-verification warning and two overlooked capabilities" /></a>
+
 Every card answers four quick questions:
 
 | Part | What you get |
@@ -68,7 +69,29 @@ Every card answers four quick questions:
 | What most people miss | Copyable prompts that unlock less obvious workflows |
 | If you remember one thing | The shortest prompt worth keeping |
 
-The card at the top of this page is a typeset, translated excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup.
+The graphic above is a typeset excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup.
+
+<details>
+<summary>Read the excerpt in English</summary>
+
+Translation of selected lines from the recorded card:
+
+```text
+Partially working. Core commands were tested; all 50 commands registered.
+OCR and format conversion need additional system tools, not installed in that run.
+
+What most people miss
+    Is this a scan or a digital PDF?
+    Classify each page first, then choose the right path.
+
+    How do these two versions of the contract differ?
+    Compare PDF structure and text to produce a change list.
+
+If you remember one thing
+    Help me handle this PDF. First check whether it is digital or scanned.
+```
+
+</details>
 
 <a id="explore-the-three-recorded-examples"></a>
 ### Three recorded examples
