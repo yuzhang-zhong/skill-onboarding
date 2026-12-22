@@ -8,6 +8,9 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
+<p align="center"><img src="docs/usage-card.webp" width="100%" alt="A usage card for a PDF skill: partly usable, OCR and conversion tools missing, three uses most people miss, and one prompt worth saving"></p>
+<p align="center"><sub>Excerpt of a <a href="examples/pdf.md">recorded card</a>, translated from Chinese.</sub></p>
+
 [![Python](https://img.shields.io/badge/Helper-Python_standard_library-3776AB)](scripts/onboarding_state.py)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
@@ -55,8 +58,6 @@ python scripts/onboarding_state.py config set language en
 
 <a id="a-card-not-another-manual"></a>
 ## The usage card
-
-<a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="Excerpt from the repository&#x27;s recorded Chinese PDF usage card, including its partial-verification warning and two overlooked capabilities" /></a>
 
 Every card answers four quick questions:
 
