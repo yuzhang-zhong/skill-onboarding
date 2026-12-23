@@ -11,6 +11,7 @@
     python onboarding_state.py reset <skill-name>     # 撤销单个
     python onboarding_state.py reset --all            # 清空
     python onboarding_state.py new                    # 列出未引导的已安装 skill
+    python onboarding_state.py source <skill 目录>    # 查安装记录：从哪装的
 
     python onboarding_state.py config                 # 查看当前配置（含默认值）
     python onboarding_state.py config set <k> <v>     # 修改一项
@@ -23,6 +24,8 @@ import json
 import os
 import sys
 from datetime import datetime
+
+from skill_source import find_source
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -236,6 +239,22 @@ def cmd_new(args, as_json):
     return 0
 
 
+def cmd_source(args, as_json):
+    if not args or not os.path.isfile(os.path.join(args[0], "SKILL.md")):
+        print("error: source 需要一个含 SKILL.md 的 skill 目录", file=sys.stderr)
+        return 2
+    path = os.path.abspath(args[0])
+    found = find_source(path)
+    payload = {"skill": os.path.basename(path), "status": "FOUND" if found else "UNKNOWN"}
+    payload.update(found or {"source": None})
+    plain = "UNKNOWN"
+    if found:
+        plain = "%s (%s%s)" % (found["source"], found["recorded_by"],
+                               ", self-reported" if found["self_reported"] else "")
+    out(payload, as_json, plain)
+    return 0
+
+
 def cmd_config(args, as_json):
     cfg = load_config()
     if not args:
@@ -299,6 +318,7 @@ COMMANDS = {
     "list": cmd_list,
     "reset": cmd_reset,
     "new": cmd_new,
+    "source": cmd_source,
     "config": cmd_config,
 }
 

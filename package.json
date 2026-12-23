@@ -1,6 +1,6 @@
 {
   "name": "skill-onboarding",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "private": true,
   "license": "MIT",
   "description": "Meta-skill and Python state helper that safely tests a newly installed or newly built AI Agent Skill and prints a concise one-page cheat sheet (usage card) of hidden features and example prompts.",

@@ -1,6 +1,6 @@
 {
   "name": "skill-onboarding",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "Meta-skill and Python helper that safely tests newly installed or newly built AI skills with read-only probes and prints a one-page cheat sheet (usage card) of hidden features and prompts.",
   "author": {
     "name": "yuzhang-zhong"
