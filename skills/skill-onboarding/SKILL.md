@@ -1,7 +1,7 @@
 ---
 name: skill-onboarding
 description: "Meta-skill and zero-dependency Python state helper for a post-install Agent Skill read-only probe and one-page cheat sheet / usage card: discover hidden subcommands, copyable prompts, and missing local prerequisites such as OCR or converters after installing a skill in Claude Code, Codex, Cursor, GitHub Copilot, or WorkBuddy. Consolidates multi-skill CLI families, pairs with skill-creator for usage discovery (never quality scoring), tracks checked skills, and switches card language (zh/en). 新装Agent Skill安全只读探测与一页式用法卡速查卡：解决AI技能只用到表面功能、长文档隐藏旗标老是忘的痛点，不改文件检查OCR或格式转换等缺失依赖并标出部分可用与未验证项，与skill-creator技能创造器配套，支持零依赖标准库记录已查技能与中英文切换。"
-version: 3.4.0
+version: 3.5.0
 agent_created: true
 license: MIT
 metadata:
@@ -100,11 +100,20 @@ python "<skill_dir>/scripts/onboarding_state.py" check <id>
 **真跑不通时四选一，必须选对**：缺依赖 / **环境问题** / 命令本身坏了 / 只是没实现 `--help`。
 环境问题（shell、路径、wrapper）要写"环境问题，已绕过"，**不要写成"技能不可用"**。
 
+**查来源**：
+
+```
+python "<skill_dir>/scripts/onboarding_state.py" source <目标 skill 的目录>
+```
+
+它读安装工具留下的记录（规则在 `scripts/skill_source.py`）：Claude Code 插件、`git clone`、`npx skills`、`gh skill`。输出 `UNKNOWN` 就写"来源未知"。不要从名字、作者栏或正文里猜，冒充的那份写的也是一样的。
+
 ### 3 · 出卡
 
 ```
 <✅ 可用 ｜ ⚠️ 部分可用，原因 ｜ ❌ 没能验证，原因>
 <一句话：它是什么，强在哪，弱在哪>
+<装自 github.com/owner/repo ｜ 来源未知，没有安装记录>
 
 能干什么
     动作        会得到什么
@@ -134,7 +143,8 @@ python "<skill_dir>/scripts/onboarding_state.py" check <id>
 
 **规则**
 
-- **不出现路径、文件名、来源。** 用户要的是能力，不是定位。
+- **不出现路径、文件名。** 用户要的是能力，不是定位。
+- **来源只占一行，照脚本给的写。** 带 `self-reported` 的，是 skill 文件自己写的，写成"自称来自 …，没能核实"。记录只说明当时从哪装的，不说明文件安全或没被改过，所以别写"已验证""官方"。族卡里每个来源只列一次。
 - **按说人话的标准写。** 短句，具体，口语。躲开「值得注意的是」「本质上」「这意味着」「不难发现」这类词，也别用装饰性 emoji（状态符号 ✅ / ⚠️ / ❌ 保留，它们有信息量）。
 - 每条能力必须配**可复制的口令**。写不出口令，说明那还是功能描述。
 - **段数是上限，不是配额。** 只有一两件事可做就写一两件，「几个多半不知道的」那段甚至可以没有。凑数是造假。
@@ -199,4 +209,4 @@ python "<skill_dir>/scripts/onboarding_state.py" config reset          # 恢复�
 ## 样例
 
 `example.md` — 一张普通卡 + 一张 CLI 工具卡，照那个密度写。
-`examples/` — 三张真实卡：编程助手本体、PDF 工具（50 个命令）、选股工具（6 种入口）。这三张代表三种典型形态，出卡时对照。
+`examples/` — 三张真实卡：编程助手本体、PDF 工具（50 个命令）、选股工具（6 种入口）。这三张代表三种典型形态，出卡时对照。它们写于加上来源这一行之前。

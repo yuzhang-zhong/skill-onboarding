@@ -1,7 +1,7 @@
 ---
 name: skill-onboarding
 description: "Meta-skill and zero-dependency Python state helper for a post-install Agent Skill read-only probe and one-page cheat sheet / usage card: discover hidden subcommands, copyable prompts, and missing local prerequisites such as OCR or converters after installing a skill in Claude Code, Codex, Cursor, GitHub Copilot, or WorkBuddy. Consolidates multi-skill CLI families, pairs with skill-creator for usage discovery (never quality scoring), tracks checked skills, and switches card language (zh/en). 新装Agent Skill安全只读探测与一页式用法卡速查卡：与skill-creator配套，不改文件探测隐藏子命令、可复制口令与缺失依赖。"
-version: 3.4.0
+version: 3.5.0
 agent_created: true
 license: MIT
 metadata:
@@ -103,11 +103,20 @@ A user's blind spot is never "what is this tool called" — it's "there are fift
 **When it really fails, pick one of four causes and pick correctly**: missing dependency / **environment problem** / the command itself is broken / it simply never implemented `--help`.
 Environment problems (shell, paths, wrapper) must read "environment issue, worked around" — **never "the skill is broken"**.
 
+**Look up where it came from**:
+
+```
+python "<skill_dir>/scripts/onboarding_state.py" source <directory of the target skill>
+```
+
+It reads the records that installers leave behind (the rules are in `scripts/skill_source.py`): Claude Code plugins, `git clone`, `npx skills` and `gh skill`. If it prints `UNKNOWN`, write "source unknown". Don't guess from the name, the author field or the text, because a fake copy has the same ones.
+
 ### 3 · Write the card
 
 ```
 <✅ Working ｜ ⚠️ Partially working, reason ｜ ❌ Could not verify, reason>
 <One line: what it is, what it's good at, what it isn't>
+<Installed from github.com/owner/repo ｜ Source unknown, no install record>
 
 What you can do
     action      what you get
@@ -137,7 +146,8 @@ What you can do
 
 **Rules**
 
-- **No paths, no filenames, no provenance.** Users want capability, not location.
+- **No paths, no filenames.** Users want capability, not location.
+- **The source gets one line, as the script gave it.** `self-reported` means the skill file says so itself, so write "says it is from …, not confirmed". A record shows where the skill was installed from. It doesn't show that the files are safe or unchanged, so don't write "verified" or "official". On a family card, name each source once.
 - **Write like a person.** Short sentences, concrete, spoken. Avoid "it's worth noting", "essentially", "this means that", "it comes as no surprise". No decorative emoji either, but keep the status marks ✅ / ⚠️ / ❌ since they carry information.
 - Every capability needs a **copy-pasteable phrase**. If you can't write one, it's still a feature description.
 - **Sections are a ceiling, not a quota.** If there's only one or two things to do, write one or two. The "what most people miss" section can be absent entirely. Padding is fabrication.
@@ -205,4 +215,4 @@ Hard to break: invalid values are rejected up front, and `config reset` always b
 ## Example
 
 `example.md` — one standard card plus one CLI tool card. Match that density.
-`examples/` — three real cards: a coding assistant, a PDF tool (50 commands), a stock screener (6 entry points). They cover the three typical shapes; use them as reference when writing.
+`examples/` — three real cards: a coding assistant, a PDF tool (50 commands), a stock screener (6 entry points). They cover the three typical shapes; use them as reference when writing. They were recorded before cards had a source line.

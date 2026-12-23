@@ -58,16 +58,17 @@ python scripts/onboarding_state.py config set language en
 
 <a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="仓库现有 PDF 用法卡的节选排版：保留部分可用的验证警告，并展示两项容易忽略的能力" /></a>
 
-每张卡只回答四个问题：
+每张卡只回答五个问题：
 
 | 部分 | 你会看到什么 |
 | --- | --- |
 | 状态 + 一句话说明 | 可用、部分可用还是未验证，以及具体原因 |
+| 装自哪里 | 安装工具记下的仓库或网站，查不到就写「来源未知」 |
 | 能干什么 | 明确的操作以及对应的产出 |
 | 几个多半不知道的 | 可以直接复制的口令，打开容易漏掉的用法 |
 | 记不住就存这句 | 最短、最顺手的一句提醒 |
 
-上图是仓库已有 [PDF 卡片](examples/pdf.md)的排版节选，并非现场截图。原卡片里的受限提示同样值得留意：那次验证中核心命令跑通了，但本机没装 OCR 和格式转换的系统依赖。记录下来的样例用于展示写法，不保证这些工具在你的机器上全部就绪。
+上图是仓库已有 [PDF 卡片](examples/pdf.md)的排版节选，并非现场截图。原卡片里的受限提示同样值得留意：那次验证中核心命令跑通了，但本机没装 OCR 和格式转换的系统依赖。记录下来的样例用于展示写法，不保证这些工具在你的机器上全部就绪。这些样例写于卡片加上来源之前。
 
 <details>
 <summary>展开查看节选原文</summary>
@@ -136,6 +137,12 @@ python scripts/onboarding_state.py list --json
 python scripts/onboarding_state.py new
 ```
 
+查一个技能是从哪装的：
+
+```bash
+python scripts/onboarding_state.py source ~/.claude/skills/pdf
+```
+
 `check` 返回 `NEW`、`SEEN` 或 `SKIP`。标准顺序是先写卡，再调用 `mark <skill-name>` 记下来；需要重做时用 `reset <skill-name>` 或 `reset --all` 清空。所有命令都支持 `--json`，状态脚本本身不生成卡片。
 
 无论技能装在哪个宿主目录，配置、状态和保存下来的卡片都放在 `~/.workbuddy/skill-onboarding/`。自动触发和协同流程由兼容 Agent 按文档执行，不会在系统里装后台常驻进程。
@@ -167,6 +174,12 @@ python scripts/onboarding_state.py new
 
 **怎么让卡片输出英文？**
 卡片默认是中文。想固定输出英文，在技能目录运行 `python scripts/onboarding_state.py config set language en`。设为 `auto` 则跟随你说话的语言，只有你用英文交流时卡片才是英文。
+
+**能看出一个技能是从哪装的吗？**
+安装工具留了记录就能。它会读 Claude Code 插件、`git clone`、`npx skills` 和 `gh skill` 留下的记录，把仓库或网站写在卡片上。没有记录就写「来源未知」，不会从名字去猜，因为冒充的那份用的也是同一个名字。这一行只说明文件从哪来，不代表它安全。
+
+**装了热门技能，Agent 就会更好用吗？**
+不一定。2026 年 12 月，[RELAI 拿六个热门的流程类技能](https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse)和四种编程 Agent 配置做了测试。24 组搭配里有 18 组，装了技能之后能直接合并的修复反而变少，2 组持平，4 组变多。这个测试规模不大（15 个 bug，每个跑三次，全程没人参与），所以最好先在自己的活上试过再决定留不留。用法卡告诉你一个技能能做什么，不说明它对你有没有帮助。
 
 **怎么避免同一个技能被重复引导？**
 Python 小脚本 `scripts/onboarding_state.py` 会记下哪些技能已经出过卡：`check <skill>` 返回 `NEW`、`SEEN` 或 `SKIP`，Agent 写完卡后再运行 `mark <skill>`。配置、状态和保存的卡片都放在 `~/.workbuddy/skill-onboarding/`。

@@ -60,16 +60,17 @@ python scripts/onboarding_state.py config set language en
 
 <a href="docs/pdf-card.svg"><img src="docs/pdf-card.svg" width="590" alt="Excerpt from the repository&#x27;s recorded Chinese PDF usage card, including its partial-verification warning and two overlooked capabilities" /></a>
 
-Every card answers four quick questions:
+Every card answers five quick questions:
 
 | Part | What you get |
 | --- | --- |
 | Status + short summary | Working, partially working, or unverified, and why |
+| Installed from | The repository or site your installer recorded, or "source unknown" |
 | What you can do | Concrete actions and what they produce |
 | What most people miss | Copyable prompts that unlock less obvious workflows |
 | If you remember one thing | The shortest prompt worth keeping |
 
-The graphic above is a typeset excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup.
+The graphic above is a typeset excerpt from the recorded [PDF card](examples/pdf.md), not a live screenshot. Notice the warning kept on the card: core commands passed in that run, while OCR and conversion tools were missing on that machine. Recorded examples show the card format; they do not guarantee those tools work in your setup. They were made before cards showed the source.
 
 <details>
 <summary>Read the excerpt in English</summary>
@@ -143,6 +144,12 @@ python scripts/onboarding_state.py list --json
 python scripts/onboarding_state.py new
 ```
 
+To see where a skill was installed from:
+
+```bash
+python scripts/onboarding_state.py source ~/.claude/skills/pdf
+```
+
 `check` prints `NEW`, `SEEN`, or `SKIP`. The agent writes a card first, then records it with `mark <skill-name>`. Clear one entry with `reset <skill-name>` or wipe all records with `reset --all`. Every command accepts `--json`, and the helper script never generates cards itself.
 
 Config, state, and saved cards live in `~/.workbuddy/skill-onboarding/`, even if you installed the skill under another host's directory. Auto-triggering and `skill-creator` pairing rely on a compatible agent following the skill instructions; nothing installs a background daemon.
@@ -174,6 +181,12 @@ Registration only shows that the CLI recognizes a command name. In the recorded 
 
 **How do I get cards in English?**
 Cards default to Chinese. To always get English, run `python scripts/onboarding_state.py config set language en` from the skill folder. Setting `language` to `auto` instead follows the language you write in, so cards come out in English only when you write in English.
+
+**Can it tell me where a skill came from?**
+Yes, if your installer kept a record. It reads what Claude Code plugins, `git clone`, `npx skills` and `gh skill` leave behind, and the card shows that repository or site. With no record it says "source unknown" and does not guess from the name, because a fake copy has the same name. The line tells you where the files came from, not that they are safe.
+
+**Will a popular skill make my agent better?**
+Not always. In December 2026 [RELAI tested six popular workflow skills](https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse) with four coding-agent setups. In 18 of the 24 pairs, the agent delivered fewer merge-ready bug fixes with the skill than without it. Two tied and four did better. The test was small (15 bug fixes, three runs each, nobody at the keyboard), so try a skill on your own work before you keep it. A usage card shows what a skill can do, not whether it helps you.
 
 **How does it avoid onboarding the same skill twice?**
 The Python helper `scripts/onboarding_state.py` records which skills already have cards: `check <skill>` prints `NEW`, `SEEN` or `SKIP`, and the agent runs `mark <skill>` after writing a card. Config, state and saved cards live in `~/.workbuddy/skill-onboarding/`.
