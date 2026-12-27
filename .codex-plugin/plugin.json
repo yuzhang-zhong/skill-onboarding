@@ -1,0 +1,44 @@
+{
+  "name": "skill-onboarding",
+  "version": "3.5.0",
+  "description": "Post-install Agent Skill and Python state helper (pairs with skill-creator) that runs safe read-only probes and generates a concise 1-page capability cheat sheet.",
+  "author": {
+    "name": "Yuzhang Zhong",
+    "url": "https://github.com/yuzhang-zhong"
+  },
+  "homepage": "https://github.com/yuzhang-zhong/skill-onboarding",
+  "repository": "https://github.com/yuzhang-zhong/skill-onboarding",
+  "license": "MIT",
+  "keywords": [
+    "codex-plugin",
+    "agent-skills",
+    "onboarding",
+    "cheat-sheet",
+    "skill-discovery"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Skill Onboarding",
+    "shortDescription": "Probe an installed skill and write a one-page usage card",
+    "longDescription": "After you install a skill, this one reads its SKILL.md and references, runs low-cost probes such as --help in your environment, and writes a one-page card of what the skill can do that you might miss: subcommands, copyable prompts and missing prerequisites. A small Python helper keeps track of which skills already have a card.",
+    "developerName": "Yuzhang Zhong",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $skill-onboarding to inspect this skill, run a safe read-only probe in my environment, and give me one concise usage card of capabilities I might miss."
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "screenshots": [
+      "./docs/usage-card.webp"
+    ],
+    "websiteURL": "https://github.com/yuzhang-zhong/skill-onboarding",
+    "privacyPolicyURL": "https://github.com/yuzhang-zhong/skill-onboarding/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/yuzhang-zhong/skill-onboarding/blob/main/LICENSE"
+  }
+}
